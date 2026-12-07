@@ -14,8 +14,15 @@ public class Course {
     private String name;
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal fee;
+
+     /**
+     * Tabla relacional N - M
+     * N cursos - M estudiantes
+     */   
     @ManyToMany(mappedBy = "courses")
     private Set<Student> students = new HashSet<>();
+
+    // Getters y setters
     public Set<Student> getStudents() { return Collections.unmodifiableSet(students); }
     void addStudentInternal(Student student) { students.add(student); }
     void removeStudentInternal(Student student) { students.remove(student); }

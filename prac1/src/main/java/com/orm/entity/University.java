@@ -2,7 +2,6 @@ package com.orm.entity;
 
 import jakarta.persistence.*;
 import java.util.*;
-import java.math.BigDecimal;
 
 @Entity
 @Table(name = "university")
@@ -12,8 +11,12 @@ public class University {
     private int id;
     @Column(nullable = false)
     private String name;
+
+    // 1 universidad (padre) - N estudiantes
     @OneToMany(mappedBy = "university", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Student> students = new ArrayList<>();
+
+    // Getters y setters
     public List<Student> getStudents() { return Collections.unmodifiableList(students); }
     void addStudentInternal(Student student) { students.add(student); }
     public void removeStudent(Student student) {

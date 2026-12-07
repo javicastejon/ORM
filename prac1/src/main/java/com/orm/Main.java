@@ -2,7 +2,6 @@ package com.orm;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.List;
 import java.util.Scanner;
 
 import com.orm.dao.CourseDao;
@@ -11,7 +10,6 @@ import com.orm.dao.TuitionDao;
 import com.orm.dao.UniversityDao;
 import com.orm.entity.Course;
 import com.orm.entity.Student;
-import com.orm.entity.Tuition;
 import com.orm.entity.University;
 import com.orm.util.HibernateUtil;
 
